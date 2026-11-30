@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Dependabot also rewrites the matching entries of .github/workflows/actions.lock.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30

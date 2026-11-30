@@ -1,0 +1,70 @@
+name: Bump
+
+# Every six hours, and on demand, look at S6U5/mdgrid's latest release. When it is newer than the formula,
+# scripts/bump.sh checks every archive (release attestation and build provenance) and writes the formula,
+# the Test workflow installs and tests it, and only then is it pushed to main.
+# Nothing here holds a token or a key: each job uses its own GITHUB_TOKEN, and only the push job may write.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.bump.outputs.changed }}
+      version: ${{ steps.bump.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/bump.sh
+      - if: steps.bump.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: formula
+          path: Formula/mdgrid.rb
+          if-no-files-found: error
+
+  test:
+    needs: bump
+    if: needs.bump.outputs.changed == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test.yml
+    with:
+      formula-artifact: formula
+
+  push:
+    needs: [bump, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: formula
+          path: Formula
+      - name: Commit and push
+        env:
+          VERSION: ${{ needs.bump.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/mdgrid.rb
+          git commit -m "feat: mdgrid ${VERSION}"
+          git push origin HEAD:main

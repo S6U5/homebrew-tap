@@ -1,0 +1,51 @@
+name: Test
+
+# Install the formula and run its test on macOS (Apple silicon) and Linux (x86_64), and lint it.
+# The Bump workflow calls this with the formula it has just written, before it pushes it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+    inputs:
+      formula-artifact:
+        description: Name of an artifact holding a freshly written mdgrid.rb, tested instead of the checked-out one
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - if: inputs.formula-artifact != ''
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: ${{ inputs.formula-artifact }}
+          path: Formula
+      - name: Install, test and audit
+        run: |
+          set -euo pipefail
+          # The Ubuntu image has Homebrew but leaves it off PATH.
+          command -v brew > /dev/null || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          # Put this checkout where Homebrew looks for the tap s6u5/tap, without cloning it again.
+          tap="$(brew --repository)/Library/Taps/s6u5/homebrew-tap"
+          mkdir -p "$tap"
+          cp -R Formula "$tap/"
+          brew style Formula/mdgrid.rb
+          brew install --formula s6u5/tap/mdgrid
+          brew test s6u5/tap/mdgrid
+          brew audit --strict --online s6u5/tap/mdgrid
+          mdgrid --version
