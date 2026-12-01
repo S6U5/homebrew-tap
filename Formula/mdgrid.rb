@@ -1,4 +1,4 @@
-# Written by scripts/bump.sh from the release v0.8.0 of S6U5/mdgrid. Run the script instead of editing
+# Written by scripts/bump.sh from the release v0.9.0 of S6U5/mdgrid. Run the script instead of editing
 # the version, the URLs or the hashes by hand.
 class Mdgrid < Formula
   desc "Browse and edit Markdown frontmatter as a table in the terminal"
@@ -12,23 +12,23 @@ class Mdgrid < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/S6U5/mdgrid/releases/download/v0.8.0/mdgrid-v0.8.0-aarch64-apple-darwin.tar.gz"
-      sha256 "d4956d911b180475f24ba18d98acb5cbdc122ef9eec3984b1371d710bc9a3a09"
+      url "https://github.com/S6U5/mdgrid/releases/download/v0.9.0/mdgrid-v0.9.0-aarch64-apple-darwin.tar.gz"
+      sha256 "e252bb28a19615b4db69e09b0825b61e8b0f8adce96ace66bce5a967e3f6e9aa"
     end
     on_intel do
-      url "https://github.com/S6U5/mdgrid/releases/download/v0.8.0/mdgrid-v0.8.0-x86_64-apple-darwin.tar.gz"
-      sha256 "9227c54f1ad9b9240a5585adc7f3c3283c685162eb4cb76c380fdf496f7a09ad"
+      url "https://github.com/S6U5/mdgrid/releases/download/v0.9.0/mdgrid-v0.9.0-x86_64-apple-darwin.tar.gz"
+      sha256 "146724d2d6dc8caa5b9504d322becd3cc1822a1a9afd5b9a93fbbe376bbbeef3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/S6U5/mdgrid/releases/download/v0.8.0/mdgrid-v0.8.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "340aeefb6db7dd8446af3c8f9e50ad7d8ecb6a5639b2c5aef4bd7dcc4d90187c"
+      url "https://github.com/S6U5/mdgrid/releases/download/v0.9.0/mdgrid-v0.9.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "26dc4a74bb5efdf00f3590193cb237dbe0c3442799dae75086d11fd108271cef"
     end
     on_intel do
-      url "https://github.com/S6U5/mdgrid/releases/download/v0.8.0/mdgrid-v0.8.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e0ae51da1140db1ebca56d0c4844bc630df0c48458af34d6dae1bb698bc9a303"
+      url "https://github.com/S6U5/mdgrid/releases/download/v0.9.0/mdgrid-v0.9.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "1d643daf49d977ac71b06d48240a8011a98baf08843963c638b50e6e7543fcb7"
     end
   end
 
